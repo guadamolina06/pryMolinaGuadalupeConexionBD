@@ -22,6 +22,9 @@ namespace pryMolinaGuadalupeConexionBD
 
         private void btnBrowse_Click(object sender, EventArgs e)
         {
+            openFileDialog1.InitialDirectory = Application.StartupPath; // ← ajusta esto
+            openFileDialog1.Filter = "SQL Server Database|*.mdf|All Files|*.*";
+            openFileDialog1.Title = "Seleccionar Base de Datos";
             if (openFileDialog1.ShowDialog() == DialogResult.OK)
             {
                 txtDBPath.Text = openFileDialog1.FileName;
